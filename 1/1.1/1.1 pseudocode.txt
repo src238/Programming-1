@@ -1,0 +1,17 @@
+function print_plane(rows) 
+    for row = 1 to 18 loop
+        buffer = ""
+        for isle = 1 to 6 loop
+	    if isle == 4 then
+	        buffer = buffer + " "
+	    endif
+	    buffer = buffer + rows[row][isle]
+	endfor
+	output(buffer)
+	if row == 10 then
+	    output("E     E")
+	endif
+    endfor
+endfunction
+	    
+	        

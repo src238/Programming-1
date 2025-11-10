@@ -1,0 +1,53 @@
+function print_plane
+	output("123 456")
+	alphabet = "abcdefghijklmnopqrstuvwxyz"
+	for row in plane loop
+		buffer = alphabet[row] + " "
+		for seat in row loop
+			if seat.reserved then
+				buffer = buffer + "R"
+			else
+				buffer = buffer + "#"
+			endif 
+			if seat.position == 3 then
+				buffer = buffer + " "
+			endif
+		endfor
+		output buffer
+	endfor
+endfunction
+
+function choose_drink(row, seat)
+	output("which drink do you want? Tea(1), Coffee(2), Fruit Juice(3) or Champainge(4)")
+	drink = userinput
+	if drink == 1 then
+		plane[row][seat].drink = "tea"
+	else if drink == 2 then
+		plane[row][seat].drink = "coffee"
+	else if drink == 3 then
+		plane[row][seat].drink = "fruit juice"
+	else if drink == 4 then
+		output("how old are you? ")
+		user_age = userinput
+		if age >= 18 then
+			plane[row][seat].drink = "champaigne"
+		else
+			output("sorry but you cannot reserve alchohol")
+		endif
+	endif
+endfunction
+		
+
+
+function premium_seat
+	output("enter which row you want (abcd..): ")
+	row = userinput
+	output("enter which seat you want (123..): ")
+	seat = userinput
+	if plane[row][seat].reserved == False then
+		reserve_premium(row, seat)
+	else
+		output("already reserved")
+	endif
+endfunction
+	
